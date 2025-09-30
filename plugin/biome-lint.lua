@@ -117,7 +117,7 @@ local function biome_lint()
 	print("🚀 Launching Biome's linter")
 	show_loading(job_id, "Running Biome's linter...")
 
-	local cmd = biome_cmd .. " lint --diagnostic-level=" .. config.severity .. " --reporter=json"
+	local cmd = biome_cmd .. " lint --diagnostic-level=" .. config.severity .. " --error-on-warnings --reporter=json"
 
 	-- if file then
 	-- 	cmd = cmd .. " " .. vim.fn.shellescape(file)
@@ -139,10 +139,11 @@ local function biome_lint()
 				return
 			end
 
-			if result.code == 0 then
-				print("No Biome issues found" .. cmd)
-				vim.fn.setqflist({})
-			elseif result.code == 1 then
+			-- if result.code == 0 then
+			-- 	print("No Biome issues found" .. cmd)
+			-- 	vim.fn.setqflist({})
+			-- else
+			if result.code <= 1 then
 				print(result.stdout)
 				local output = result.stdout
 				analyze_output(output)
